@@ -1,0 +1,17 @@
+[package]
+name = "publish"
+version = "1.0.0"
+edition = "2021"
+description = "Signs a Shard Watch build and publishes it, for the maintainer only"
+
+[dependencies]
+minisign = "0.7"
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+
+# Not part of the app.
+[workspace]

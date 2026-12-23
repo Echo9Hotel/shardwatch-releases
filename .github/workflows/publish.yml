@@ -1,0 +1,27 @@
+# Signs the build in `incoming` and publishes it. Runs only when the maintainer's side pushes the
+# branch `incoming`. Pull requests and forks never start it, so they never reach the key.
+name: Publish
+on:
+  push:
+    branches: [incoming]
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the signing tool
+        run: cargo build --release --locked --manifest-path publish/Cargo.toml
+      - name: Sign
+        env:
+          SHARDWATCH_SIGNING_KEY: ${{ secrets.SHARDWATCH_SIGNING_KEY }}
+        run: ./publish/target/release/publish sign incoming out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version incoming/release.json)
+          jq -r .notes incoming/release.json > notes.md
+          gh release create "v$version" out/* --target main --title "Shard Watch $version" --notes-file notes.md --latest
