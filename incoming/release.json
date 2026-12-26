@@ -1,0 +1,5 @@
+{
+ "version": "2.0.0-alpha.72",
+ "key": "RWRADHQoydVjPjGL6yvaHWbWQOzXYTq9SJ9EfbAQrfiLCV82d5+QamaD",
+ "notes": "- **Much lighter while you play.** The heart trace and flashing warnings made Windows redraw the whole overlay at the full speed of your screen. They now move in small steps, which takes about a quarter of the redrawing.\n- **A hidden overlay does no drawing at all.** Before, it kept drawing while nobody could see it.\n- **Hotkeys no longer redraw every widget.**\n- **Your data is better protected.** If your settings, history or money file is ever damaged, Shard Watch goes back to a copy from the last good start. Before, a damaged history file was replaced with an empty one.\n- **Fewer writes to your drive.** Files are saved only when something in them changed."
+}
