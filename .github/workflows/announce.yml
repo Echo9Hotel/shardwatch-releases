@@ -1,0 +1,19 @@
+# Posts a version that is out already, without building or publishing anything. Runs only when the maintainer's side
+# pushes the branch `announce`, with the version's release.json in `incoming`.
+name: Announce
+on:
+  push:
+    branches: [announce]
+permissions:
+  contents: read
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post on Discord
+        env:
+          DISCORD_UPDATES: ${{ secrets.DISCORD_UPDATES }}
+        run: |
+          if [ -z "$DISCORD_UPDATES" ]; then echo "::error::DISCORD_UPDATES is not set"; exit 1; fi
+          bash announce.sh
