@@ -1,0 +1,5 @@
+{
+ "version": "2.0.0-alpha.79",
+ "key": "RWRADHQoydVjPjGL6yvaHWbWQOzXYTq9SJ9EfbAQrfiLCV82d5+QamaD",
+ "notes": "- **Beacons.** Mark a spot for your party, or only for you: a call for a medic, a pickup, backup or supplies, a mission site, your ship, a rally point, a point of interest or a danger. Each type asks its own few questions. The new **Beacons** widget is on the **Party & Org** tab, and you can add it to your Dashboard.\n- **How far and which way.** Type `/showlocation` in the game chat, and Shard Watch picks up your exact spot by itself. Beacons then show the distance, and on Nyx I and microTech the direction too.\n- **Better calls for help.** They say who is closest, whether the caller is on another shard, and whether the starmap lists the place.\n- **I need** also sends your exact spot, if you just used `/showlocation`.\n- Rally points no longer play a sound. Calls for help and ready checks still do."
+}
