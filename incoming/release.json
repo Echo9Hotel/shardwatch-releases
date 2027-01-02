@@ -1,0 +1,5 @@
+{
+ "version": "2.0.0-alpha.84",
+ "key": "RWRADHQoydVjPjGL6yvaHWbWQOzXYTq9SJ9EfbAQrfiLCV82d5+QamaD",
+ "notes": "- **When you join a server,** a message says when you were last there, or that it is your first time, and who of your party and org is on it.\n- **Players on your shard and server.** One press of a key you choose, or a button in **Current shard**, gets both numbers from the game's console. It is off until you allow it. This is a first test: tell us whether it works in your game."
+}
